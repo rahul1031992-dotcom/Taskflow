@@ -17,3 +17,11 @@ Do not put a client secret in browser code. The OAuth client ID is public; restr
 
 ## Limitations of this MVP
 Drive sync is user-triggered, not continuously automatic: browser background work is throttled and OAuth access tokens expire. The sync merges records by ID using last-write-wins timestamps and uses deletion tombstones. Robust concurrent conflict resolution, scheduled browser sync, recurring tasks, reminders, subtasks, calendar, habits, drag/drop and encryption are not included. Task content in Drive is readable JSON; do not store confidential data without adding client-side encryption and key management.
+
+
+## Smart input, Google Calendar and reminders
+Smart input accepts phrases such as `Review report tomorrow at 7:30 AM !high`, with date/time and priority parsing. The in-app calendar displays dated tasks by month.
+
+Google Calendar sync is manually initiated and uses the primary calendar. Connect Google again after this update and approve the additional `calendar.events` permission. TaskFlow-created events carry a private `taskflowId` property so they can be associated with local tasks. Calendar events are imported as tasks; task edits are sent back to Google Calendar on sync.
+
+Due-time browser notifications require notification permission. While TaskFlow remains open, it schedules reminders through the service worker. Android/Chrome may suspend timers when the app is backgrounded or closed, so exact-time delivery is not guaranteed when TaskFlow is not running. Guaranteed closed-app alarms require a push-notification backend or native Android app. Calendar sync is not continuous background sync.
