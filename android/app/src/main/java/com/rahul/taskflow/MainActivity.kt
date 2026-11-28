@@ -16,8 +16,6 @@ import android.webkit.WebChromeClient
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.Toast
-import androidx.core.app.ActivityCompat
-import androidx.core.content.ContextCompat
 
 class MainActivity : Activity() {
     private lateinit var web: WebView
@@ -42,8 +40,8 @@ class TaskFlowBridge(private val context: Context) {
     private val prefs = context.getSharedPreferences("taskflow_alarms", Context.MODE_PRIVATE)
     @JavascriptInterface fun requestNotificationPermission() {
         if (Build.VERSION.SDK_INT >= 33 && context is Activity &&
-            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
-            ActivityCompat.requestPermissions(context, arrayOf(Manifest.permission.POST_NOTIFICATIONS), 701)
+            context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            context.requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 701)
         } else {
             Toast.makeText(context, "TaskFlow notifications are enabled", Toast.LENGTH_SHORT).show()
         }
