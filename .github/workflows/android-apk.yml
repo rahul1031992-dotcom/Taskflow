@@ -1,4 +1,4 @@
-name: Build TaskFlow Android APK
+name: Build TaskFlow Android APK and Studio Project
 on:
   workflow_dispatch:
   push:
@@ -19,9 +19,19 @@ jobs:
           gradle-version: '8.9'
       - name: Build debug APK
         run: gradle -p android assembleDebug
+      - name: Prepare Android Studio project archive
+        run: |
+          mkdir -p dist
+          zip -r dist/TaskFlow-Android-Studio-Project.zip android README.md .github/workflows/android-apk.yml
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: TaskFlow-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
+      - name: Upload Android Studio project
+        uses: actions/upload-artifact@v4
+        with:
+          name: TaskFlow-Android-Studio-Project
+          path: dist/TaskFlow-Android-Studio-Project.zip
           retention-days: 30
